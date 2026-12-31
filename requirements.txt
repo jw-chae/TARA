@@ -1,0 +1,10 @@
+# demo.py and fusion.py
+numpy>=1.26
+scipy>=1.15
+# detector (run.py)
+torch>=2.5
+torchvision>=0.20
+timm>=1.0.24
+scikit-learn>=1.7
+scikit-image>=0.25
+pillow>=11

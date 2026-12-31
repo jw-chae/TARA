@@ -1,0 +1,3 @@
+The greedy memory selection in tara.py is adapted from PatchCore
+(https://github.com/amazon-science/patchcore-inspection), Apache License 2.0:
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
