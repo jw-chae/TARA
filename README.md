@@ -109,7 +109,7 @@ It prints the seven metrics and saves image scores and 256 × 256 anomaly maps.
 <summary><b>Comparison with other methods</b></summary>
 <br>
 
-*Image* is the mean of the three image metrics, *Pixel* of the four pixel metrics and *All* of all seven. All methods use one evaluator and 256 × 256 maps. The number after an encoder is the side length of its input in pixels.
+*Image* is the mean of the three image metrics, *Pixel* of the four pixel metrics and *All* of all seven. All methods use one evaluator and 256 × 256 maps, except for the pixel metrics of PatchCore on VisA, which use its own 224 × 224 maps. The number after an encoder is the side length of its input in pixels.
 
 | Method | Encoder, input | MVTec AD<br>Image | MVTec AD<br>Pixel | MVTec AD<br>All | VisA<br>Image | VisA<br>Pixel | VisA<br>All | Mean of both |
 |:--|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
