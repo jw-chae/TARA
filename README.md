@@ -2,7 +2,7 @@
 
 <img src="assets/banner.webp" alt="TARA: Tail-Aware Reference Anchoring" width="100%">
 
-<br>
+### <ins>T</ins>ail-<ins>A</ins>ware <ins>R</ins>eference <ins>A</ins>nchoring
 
 **Training-free anomaly detection and localization, and a formula for the hidden weights of every score product.**
 
