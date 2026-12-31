@@ -57,7 +57,7 @@ From each detector's AUROC, the class correlations and `c`, the formula predicts
 <td width="50%" valign="top">
 
 ### ⚡ Try it in seconds
-`demo.py` ships with the image scores of five detectors and runs on a CPU. **No images, weights or GPU needed.**
+`demo.py` ships with the image scores of five detectors (ProCon with five encoders) and runs on a CPU. **No images, weights or GPU needed.**
 
 </td>
 </tr>
@@ -109,19 +109,19 @@ It prints the seven metrics and saves image scores and 256 × 256 anomaly maps.
 <summary><b>Comparison with other methods</b></summary>
 <br>
 
-*Image* is the mean of the three image metrics, *Pixel* of the four pixel metrics and *All* of all seven. All methods use one evaluator and 256 × 256 maps.
+*Image* is the mean of the three image metrics, *Pixel* of the four pixel metrics and *All* of all seven. All methods use one evaluator and 256 × 256 maps. The number after an encoder is the side length of its input in pixels.
 
-| Method | MVTec AD<br>Image | MVTec AD<br>Pixel | MVTec AD<br>All | VisA<br>Image | VisA<br>Pixel | VisA<br>All | Mean of both |
-|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Dinomaly (ViT-B) | 99.57 | 82.74 | 89.95 | 98.26 | 74.78 | 84.85 | 87.40 |
-| INP-Former (ViT-B) | 99.63 | 83.53 | 90.43 | 97.76 | 73.24 | 83.75 | 87.09 |
-| PatchCore (WideResNet-50) | 99.18 | 80.02 | 88.23 | 94.22 | 71.29 | 81.11 | 84.67 |
-| AnomalyDINO (ViT-S) | 99.43 | 79.95 | 88.30 | 96.58 | 74.51 | 83.97 | 86.13 |
-| SubspaceAD (ViT-L) | 98.75 | 82.83 | 89.65 | 96.71 | 76.17 | 84.97 | 87.31 |
-| FastRecon (ViT-B) | 94.95 | 78.20 | 85.38 | 80.51 | 54.82 | 65.83 | 75.60 |
-| MuSc (ViT-B) | 97.18 | 82.63 | 88.86 | 89.51 | 70.15 | 78.45 | 83.66 |
-| ProCon (ViT-B) | 99.60 | 85.18 | 91.36 | 97.75 | 77.07 | 85.93 | 88.64 |
-| **TARA** | **100.00** | **87.95** | **93.11** | **98.31** | **81.65** | **88.79** | **90.95** |
+| Method | Encoder, input | MVTec AD<br>Image | MVTec AD<br>Pixel | MVTec AD<br>All | VisA<br>Image | VisA<br>Pixel | VisA<br>All | Mean of both |
+|:--|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Dinomaly | DINOv2 ViT-B/14, 392 | 99.57 | 82.74 | 89.95 | 98.26 | 74.78 | 84.85 | 87.40 |
+| INP-Former | DINOv2 ViT-B/14, 392 | 99.63 | 83.53 | 90.43 | 97.76 | 73.24 | 83.75 | 87.09 |
+| PatchCore | WideResNet-50, 224 | 99.18 | 80.02 | 88.23 | 94.22 | 71.29 | 81.11 | 84.67 |
+| AnomalyDINO | DINOv2 ViT-S/14, 448 | 99.43 | 79.95 | 88.30 | 96.58 | 74.51 | 83.97 | 86.13 |
+| SubspaceAD | DINOv2 ViT-L/14, 672 | 98.75 | 82.83 | 89.65 | 96.71 | 76.17 | 84.97 | 87.31 |
+| FastRecon | DINOv2 ViT-B/14, 392 | 94.95 | 78.20 | 85.38 | 80.51 | 54.82 | 65.83 | 75.60 |
+| MuSc | DINOv2 ViT-B/14, 518 | 97.18 | 82.63 | 88.86 | 89.51 | 70.15 | 78.45 | 83.66 |
+| ProCon | DINOv2 ViT-B/14, 392 | 99.60 | 85.18 | 91.36 | 97.75 | 77.07 | 85.93 | 88.64 |
+| **TARA** | DINOv2 ViT-B/14, 896<br>DINOv3 ViT-B/16, 512 | **100.00** | **87.95** | **93.11** | **98.31** | **81.65** | **88.79** | **90.95** |
 
 </details>
 
@@ -160,7 +160,7 @@ To first order, a product of anomaly scores ranks images by a weighted sum of st
 | MVTec AD | 3 | 10 | **0.07** | 0.26 | 98.34 | 98.19 | **98.41** |
 | VisA | 3 | 10 | **0.15** | 1.10 | **96.05** | 94.41 | 95.40 |
 
-<sub>Each row averages all pairs or triples of DINOv2, DINOv3, CLIP, a supervised ViT-B/16 and WideResNet-50. Errors are absolute differences between predicted and measured image AUROC in points. The last three columns are image AUROC (%).</sub>
+<sub>Each row averages all pairs or triples of five detectors. Each is [ProCon](https://arxiv.org/abs/2607.04894) with one memory for all categories and a different encoder: DINOv2 ViT-B/14, DINOv3 ViT-B/16, CLIP ViT-B/16, a ViT-B/16 supervised on ImageNet, and WideResNet-50. Errors are absolute differences between predicted and measured image AUROC in points. The last three columns are image AUROC (%).</sub>
 
 ## 🧠 How it works
 
