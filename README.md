@@ -17,7 +17,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.5-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Training](https://img.shields.io/badge/Training-none-FF4D8D?style=for-the-badge)](#-how-it-works)
-[![Paper](https://img.shields.io/badge/Paper-arXiv_soon-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](#-citation)
+[![Paper](https://img.shields.io/badge/arXiv-2612.49874-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.49874)
 [![License](https://img.shields.io/badge/License-Apache_2.0-8A5CF6?style=for-the-badge)](LICENSE)
 
 <br>
@@ -218,12 +218,13 @@ Data follow the [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec
 ## 📝 Citation
 
 ```bibtex
-@misc{chae2027tara,
-  title  = {{TARA}: The Implicit Weights in Products of Anomaly Scores},
-  author = {Chae, Joongwon and Luo, Lihui and Liu, Yang and Cai, Yiyi and Liu, Roger Guangxuan and
-            Li, Wenjie and Qin, Peiwu and Wang, Runming and Chae, Ilmoon},
-  year   = {2027},
-  note   = {Preprint}
+@article{chae2026tara,
+  title   = {{TARA}: The Implicit Weights in Products of Anomaly Scores},
+  author  = {Chae, Joongwon and Luo, Lihui and Liu, Yang and Cai, Yiyi and Liu, Roger Guangxuan and
+             Li, Wenjie and Qin, Peiwu and Chae, Ilmoon and Wang, Runming},
+  journal = {arXiv preprint arXiv:2612.49874},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.49874}
 }
 ```
 
